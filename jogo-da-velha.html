@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Velha Multiplayer</title>
+    <link rel="stylesheet" href="./css/jogo-da-velha.css">
+</head>
+<body>
+    <div class="container">
+        <h1>⭕ Jogo da Velha ❌</h1>
+        <p class="subtitle">Multiplayer P2P <span class="badge">SEM CONFIGURAÇÃO</span></p>
+
+        <div id="setupScreen">
+            <div class="info-box">
+                <h4>🎮 Como funciona:</h4>
+                <p>Conexão direta entre navegadores (P2P) usando PeerJS. Não precisa configurar nada, não precisa servidor próprio. É totalmente grátis e funciona no Vercel!</p>
+            </div>
+
+            <div class="room-section">
+                <h3 style="margin-bottom: 15px; color: #333;">Criar Nova Sala</h3>
+                <button class="btn-primary" id="createBtn" onclick="createRoom()" style="width: 100%;">
+                    🎮 Criar Sala
+                </button>
+            </div>
+
+            <div class="room-section">
+                <h3 style="margin-bottom: 15px; color: #333;">Entrar em uma Sala</h3>
+                <div class="input-group">
+                    <input type="text" id="roomCodeInput" placeholder="Cole o código da sala">
+                    <button class="btn-primary" onclick="joinRoom()">Entrar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="gameScreen" class="hidden">
+            <div class="room-section">
+                <div style="text-align: center;">
+                    <div style="margin-bottom: 10px;">
+                        <span class="connection-status" id="connectionStatus"></span>
+                        <span id="connectionText" style="color: #666; font-size: 0.9em;">Conectando...</span>
+                    </div>
+                    <strong>Código da Sala:</strong>
+                    <div class="room-code" id="displayRoomCode"></div>
+                    <button class="btn-copy" onclick="copyRoomCode()">📋 Copiar Código</button>
+                    <p style="color: #666; font-size: 0.9em; margin-top: 10px;">Compartilhe este código com seu oponente</p>
+                </div>
+            </div>
+
+            <div id="statusMessage" class="status waiting"></div>
+
+            <div class="player-indicator" id="playerIndicator">
+                <div class="player inactive" id="playerX">
+                    <span id="playerXName">Jogador X</span>
+                </div>
+                <div class="player inactive" id="playerO">
+                    <span id="playerOName">Jogador O</span>
+                </div>
+            </div>
+
+            <div class="board" id="board"></div>
+
+            <div class="score-board">
+                <div class="score-item">
+                    <div class="score-label">Vitórias X</div>
+                    <div class="score-value" id="scoreX">0</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">Empates</div>
+                    <div class="score-value" id="scoreDraw">0</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">Vitórias O</div>
+                    <div class="score-value" id="scoreO">0</div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn-primary" onclick="resetGame()">🔄 Novo Jogo</button>
+                <button class="btn-secondary" onclick="leaveRoom()">🚪 Sair da Sala</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="./js/jogo-da-velha.js"></script>
+
+</body>
+</html>

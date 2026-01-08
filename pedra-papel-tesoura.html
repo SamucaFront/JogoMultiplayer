@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedra, Papel e Tesoura - Multiplayer</title>
+    <link rel="stylesheet" href="./css/pedra-papel-tesoura.css">
+</head>
+<body>
+    <div class="container">
+        <h1>✊✋✌️ Pedra, Papel e Tesoura</h1>
+
+        <div id="connectionStatus" class="connection-status">
+            🟢 Conectado com oponente
+        </div>
+
+        <!-- Tela do Jogo -->
+        <div id="gameScreen">
+            <div class="game-header">
+                <div class="player-card">
+                    <h4>Você</h4>
+                    <div class="score" id="playerScore">0</div>
+                </div>
+                <div class="round-info">
+                    <span id="roundNumber">Round 1/3</span>
+                </div>
+                <div class="player-card">
+                    <h4>Oponente</h4>
+                    <div class="score" id="opponentScore">0</div>
+                </div>
+            </div>
+
+            <div id="gameStatus" class="game-status">Escolha sua jogada!</div>
+            
+            <div class="choices" id="choicesContainer">
+                <button class="choice-btn" data-choice="pedra">
+                    <span class="choice-icon">✊</span>
+                    <span class="choice-name">Pedra</span>
+                </button>
+                <button class="choice-btn" data-choice="papel">
+                    <span class="choice-icon">✋</span>
+                    <span class="choice-name">Papel</span>
+                </button>
+                <button class="choice-btn" data-choice="tesoura">
+                    <span class="choice-icon">✌️</span>
+                    <span class="choice-name">Tesoura</span>
+                </button>
+            </div>
+
+            <div id="resultDisplay" class="result-display hidden">
+                <div class="battle">
+                    <div class="battle-choice">
+                        <span id="playerChoice">✊</span>
+                        <p>Você</p>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div class="battle-choice">
+                        <span id="opponentChoice">✋</span>
+                        <p>Oponente</p>
+                    </div>
+                </div>
+                <h3 class="round-result" id="roundResult">Você venceu!</h3>
+            </div>
+
+            <button id="backToMenuBtn" class="btn-secondary">
+                Voltar ao Menu
+            </button>
+        </div>
+
+        <!-- Tela de Resultado Final -->
+        <div id="finalScreen" class="hidden">
+            <div class="final-result">
+                <div class="trophy" id="trophyIcon">🏆</div>
+                <h2 class="final-title" id="finalResult">Você Venceu!</h2>
+                <div class="final-score">
+                    <span id="finalPlayerScore">2</span> - <span id="finalOpponentScore">1</span>
+                </div>
+                <button id="playAgainBtn" class="btn-primary">
+                    Jogar Novamente
+                </button>
+                <button id="mainMenuBtn" class="btn-secondary">
+                    Menu Principal
+                </button>
+            </div>
+        </div>
+    </div>
+
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<script src="./js/pedra-papel-tesoura.js"></script>
+
+</body>
+</html>

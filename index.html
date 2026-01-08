@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameMatch - Sistema de Pareamento Multiplayer</title>
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Tela Inicial -->
+        <div id="homeScreen" class="screen active">
+            <div class="logo">
+                <h1>🎮 GameMatch</h1>
+                <p class="tagline">Multiplayer Real <span class="badge">PEER-TO-PEER</span></p>
+            </div>
+            
+            <div class="game-info">
+                <h3>Jogos Disponíveis:</h3>
+                <div class="game-list">
+                    <div class="game-card">
+                        <span class="game-icon">⭕❌</span>
+                        <span>Jogo da Velha</span>
+                    </div>
+                    <div class="game-card">
+                        <span class="game-icon">✊✋✌️</span>
+                        <span>Pedra, Papel e Tesoura</span>
+                    </div>
+                </div>
+            </div>
+
+            <button id="createRoomBtn" class="btn-primary">
+                <span>🎮</span>
+                Criar Sala
+            </button>
+
+            <div style="margin: 20px 0; text-align: center; color: #666;">- OU -</div>
+
+            <div class="input-group">
+                <input type="text" id="joinRoomInput" placeholder="Cole o código da sala">
+                <button id="joinRoomBtn" class="btn-primary">Entrar</button>
+            </div>
+        </div>
+
+        <!-- Tela de Sala Criada -->
+        <div id="waitingScreen" class="screen">
+            <div class="search-animation">
+                <div class="loader"></div>
+                <h2 class="search-status">Aguardando oponente...</h2>
+                <p class="search-subtitle">
+                    <span class="connection-status connecting"></span>
+                    Sala criada com sucesso
+                </p>
+            </div>
+
+            <div class="room-code-display">
+                <strong>Código da Sala:</strong>
+                <div class="room-code" id="displayRoomCode"></div>
+                <button class="btn-copy" onclick="copyRoomCode()">📋 Copiar Código</button>
+                <p style="color: #666; font-size: 0.9em; margin-top: 10px;">
+                    Compartilhe este código com seu oponente
+                </p>
+            </div>
+
+            <button id="cancelRoomBtn" class="btn-secondary">
+                Cancelar e Voltar
+            </button>
+        </div>
+
+        <!-- Tela de Conexão -->
+        <div id="connectingScreen" class="screen">
+            <div class="search-animation">
+                <div class="loader"></div>
+                <h2 class="search-status">Conectando à sala...</h2>
+                <p class="search-subtitle">Aguarde um momento</p>
+            </div>
+        </div>
+
+        <!-- Tela Match Encontrado -->
+        <div id="matchFoundScreen" class="screen">
+            <div class="match-animation">
+                <div class="checkmark">✓</div>
+                <h2 class="success-title">Conectado com Sucesso!</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 20px;">
+                    <span class="connection-status connected"></span>
+                    Você está conectado com seu oponente
+                </p>
+
+                <div class="game-selected">
+                    <p style="margin-bottom: 15px; opacity: 0.9;">Sorteando jogo...</p>
+                    <span class="game-icon-large" id="selectedGameIcon">🎮</span>
+                    <h3 id="selectedGameName">Aguarde...</h3>
+                </div>
+
+                <button id="redirectBtn" class="btn-primary" style="display: none;">
+                    Ir para o Jogo
+                </button>
+            </div>
+        </div>
+    </div>
+
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<script src="./js/index.js"></script>
+
+
+</body>
+</html>
